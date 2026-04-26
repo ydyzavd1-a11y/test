@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Визитка — Добро пожаловать!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161920;
+    --surface2: #1e2230;
+    --accent: #ff5c35;
+    --accent2: #ffb800;
+    --text: #f0f2f8;
+    --muted: #8a90a8;
+    --border: rgba(255,255,255,0.07);
+    --radius: 18px;
+    --shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden}
+
+  /* ── NAV ── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,15,20,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between}
+  .nav-logo{font-family:'Unbounded',sans-serif;font-size:1.1rem;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .nav-links{display:flex;gap:6px}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:30px;transition:all .2s}
+  .nav-links a:hover,.nav-links a.active{background:var(--surface2);color:var(--text)}
+
+  /* ── SECTIONS ── */
+  section{min-height:100vh;padding:80px 20px 40px;max-width:700px;margin:0 auto}
+  h2.sec-title{font-family:'Unbounded',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+  h2.sec-title span{width:6px;height:30px;background:var(--accent);border-radius:4px;display:inline-block}
+
+  /* ── HERO ── */
+  #home{padding-top:80px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+  .hero-badge{background:var(--surface2);border:1px solid var(--border);border-radius:30px;padding:6px 16px;font-size:.78rem;font-weight:700;color:var(--accent2);letter-spacing:.06em;animation:fadeUp .6s .1s both}
+  .hero-title{font-family:'Unbounded',sans-serif;font-size:clamp(1.8rem,6vw,2.8rem);font-weight:800;line-height:1.15;animation:fadeUp .6s .2s both}
+  .hero-title em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-sub{color:var(--muted);font-size:.95rem;max-width:380px;animation:fadeUp .6s .3s both}
+
+  /* ── LINKS GRID ── */
+  .links-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:fadeUp .6s .4s both;width:100%}
+  .link-card{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 10px;text-decoration:none;color:var(--text);transition:transform .18s,background .18s,border-color .18s;cursor:pointer}
+  .link-card:hover{transform:translateY(-3px);background:var(--surface2);border-color:rgba(255,92,53,.35)}
+  .link-card .icon{font-size:1.8rem;line-height:1}
+  .link-card .lname{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+
+  /* ── FEED ── */
+  #feed .feed-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  .feed-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .2s}
+  .feed-card:hover{transform:translateY(-2px)}
+  .feed-media{width:100%;aspect-ratio:16/9;background:#1a1d28;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .feed-media img{width:100%;height:100%;object-fit:cover}
+  .feed-media video{width:100%;height:100%;object-fit:cover}
+  .feed-media .play-btn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);font-size:2.5rem;cursor:pointer;transition:background .2s}
+  .feed-media .play-btn:hover{background:rgba(0,0,0,.5)}
+  .feed-tag{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.04em}
+  .feed-body{padding:14px 16px}
+  .feed-title{font-weight:700;font-size:.95rem;margin-bottom:4px}
+  .feed-desc{color:var(--muted);font-size:.82rem}
+  .feed-date{color:var(--muted);font-size:.75rem;margin-top:8px}
+
+  /* ── PRICE ── */
+  #price .price-list{display:flex;flex-direction:column;gap:10px}
+  .price-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .price-item:hover{border-color:rgba(255,184,0,.3)}
+  .price-name{font-weight:700;font-size:.9rem}
+  .price-desc{color:var(--muted);font-size:.78rem;margin-top:2px}
+  .price-val{font-family:'Unbounded',sans-serif;font-size:.95rem;font-weight:700;color:var(--accent2);white-space:nowrap}
+
+  /* ── BOT ── */
+  #bot .chat-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .chat-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .bot-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+  .bot-name{font-weight:700;font-size:.9rem}
+  .bot-status{font-size:.72rem;color:#5cd65c}
+  .chat-messages{height:260px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+  .msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:.85rem;line-height:1.5;animation:msgIn .25s ease}
+  .msg.bot{background:var(--surface2);border-radius:14px 14px 14px 4px;align-self:flex-start}
+  .msg.user{background:var(--accent);color:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end}
+  .msg.transfer{background:var(--surface2);border:1px dashed var(--accent2);border-radius:14px;align-self:flex-start;font-size:.8rem;color:var(--accent2)}
+  .typing{display:flex;gap:4px;align-items:center;padding:8px 14px;background:var(--surface2);border-radius:14px 14px 14px 4px;align-self:flex-start;width:52px}
+  .typing span{width:7px;height:7px;background:var(--muted);border-radius:50%;animation:bounce .9s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}
+  .typing span:nth-child(3){animation-delay:.4s}
+  .chat-input{border-top:1px solid var(--border);padding:12px;display:flex;gap:8px}
+  .chat-input input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:30px;padding:10px 16px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+  .chat-input input:focus{border-color:var(--accent)}
+  .chat-input button{background:var(--accent);border:none;border-radius:50%;width:40px;height:40px;color:#fff;font-size:1rem;cursor:pointer;flex-shrink:0;transition:transform .15s}
+  .chat-input button:hover{transform:scale(1.08)}
+  .quick-btns{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+  .quick-btn{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:6px 12px;font-size:.76rem;color:var(--text);cursor:pointer;transition:all .15s;font-family:'Nunito',sans-serif}
+  .quick-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ── ADMIN PANEL ── */
+  #admin{display:none}
+  #admin.visible{display:block}
+  .admin-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:14px}
+  .admin-form label{font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px;display:block}
+  .admin-form input,.admin-form select,.admin-form textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+  .admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus{border-color:var(--accent)}
+  .admin-form textarea{resize:vertical;min-height:80px}
+  .btn{background:var(--accent);border:none;border-radius:10px;padding:12px 20px;color:#fff;font-family:'Unbounded',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:opacity .15s;letter-spacing:.04em}
+  .btn:hover{opacity:.85}
+  .btn.secondary{background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+  .admin-lock{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+  .admin-lock h3{font-family:'Unbounded',sans-serif;font-size:1rem}
+  .admin-lock input{width:100%;max-width:260px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 16px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.9rem;text-align:center;outline:none;letter-spacing:.08em}
+  .price-admin{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  .price-row{display:flex;gap:8px;align-items:center}
+  .price-row input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.84rem;outline:none}
+  .price-row .del{background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:0 4px}
+  .price-row .del:hover{color:var(--accent)}
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @keyframes msgIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+  @keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar{width:5px;height:5px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:10px}
+
+  /* ── TOAST ── */
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface2);border:1px solid var(--border);border-radius:30px;padding:10px 22px;font-size:.82rem;font-weight:600;z-index:999;transition:transform .3s;pointer-events:none}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  #toast.ok{border-color:rgba(92,214,92,.4);color:#5cd65c}
+  #toast.err{border-color:rgba(255,92,53,.4);color:var(--accent)}
+
+  /* ── MOBILE ── */
+  @media(max-width:480px){
+    .links-grid{grid-template-columns:1fr 1fr}
+    nav{height:52px}
+    .nav-links a{padding:5px 9px;font-size:.75rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" id="siteName">Моя Визитка</div>
+  <div class="nav-links">
+    <a href="#home" class="active" onclick="setTab(this)">🏠</a>
+    <a href="#feed" onclick="setTab(this)">📸</a>
+    <a href="#price" onclick="setTab(this)">💰</a>
+    <a href="#bot" onclick="setTab(this)">💬</a>
+    <a href="#admin" onclick="setTab(this);showAdmin()">⚙️</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-badge" id="heroBadge">🔥 Добро пожаловать!</div>
+  <h1 class="hero-title" id="heroTitle">Привет, мы — <em id="heroAccent">лучшие!</em></h1>
+  <p class="hero-sub" id="heroSub">Описание вашего бизнеса или услуги. Можно изменить в настройках.</p>
+
+  <!-- LINKS -->
+  <div class="links-grid" id="linksGrid">
+    <a class="link-card" href="https://vk.com" target="_blank"><span class="icon">🅱</span><span class="lname">ВКонтакте</span></a>
+    <a class="link-card" href="https://ok.ru" target="_blank"><span class="icon">🟠</span><span class="lname">Одноклассники</span></a>
+    <a class="link-card" href="https://2gis.ru" target="_blank"><span class="icon">📍</span><span class="lname">2ГИС</span></a>
+    <a class="link-card" href="https://yandex.ru/maps" target="_blank"><span class="icon">🗺</span><span class="lname">Яндекс.Карты</span></a>
+    <a class="link-card" href="https://wa.me/" target="_blank"><span class="icon">💚</span><span class="lname">WhatsApp</span></a>
+    <a class="link-card" href="https://t.me/" target="_blank"><span class="icon">✈️</span><span class="lname">Telegram</span></a>
+    <a class="link-card" href="https://vk.com/im" target="_blank"><span class="icon">💬</span><span class="lname">MAX</span></a>
+    <a class="link-card" href="tel:+7" id="phoneCard"><span class="icon">📞</span><span class="lname" id="phoneLabel">Позвонить</span></a>
+  </div>
+</section>
+
+<!-- FEED -->
+<section id="feed">
+  <h2 class="sec-title"><span></span>Новинки и акции</h2>
+  <div class="feed-grid" id="feedGrid">
+    <!-- default card -->
+    <div class="feed-card">
+      <div class="feed-media" style="background:linear-gradient(135deg,#1e2230,#2a1830)">
+        <span style="font-size:3rem">🎬</span>
+        <span class="feed-tag">НОВИНКА</span>
+      </div>
+      <div class="feed-body">
+        <div class="feed-title">Добавьте первый контент</div>
+        <div class="feed-desc">Перейдите в ⚙️ Настройки, чтобы добавить фото или видео</div>
+        <div class="feed-date">Сегодня</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section id="price">
+  <h2 class="sec-title"><span></span>Прайс</h2>
+  <div class="price-list" id="priceList">
+    <div class="price-item"><div><div class="price-name">Услуга 1</div><div class="price-desc">Краткое описание</div></div><div class="price-val">990 ₽</div></div>
+    <div class="price-item"><div><div class="price-name">Услуга 2</div><div class="price-desc">Краткое описание</div></div><div class="price-val">1 990 ₽</div></div>
+    <div class="price-item"><div><div class="price-name">Услуга 3</div><div class="price-desc">Краткое описание</div></div><div class="price-val">от 2 500 ₽</div></div>
+  </div>
+</section>
+
+<!-- BOT -->
+<section id="bot">
+  <h2 class="sec-title"><span></span>Написать нам</h2>
+  <div class="chat-wrap">
+    <div class="chat-header">
+      <div class="bot-avatar">🤖</div>
+      <div><div class="bot-name" id="botName">Помощник</div><div class="bot-status">● онлайн</div></div>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="quick-btns" id="quickBtns">
+      <button class="quick-btn" onclick="sendQuick('Доставка')">📦 Доставка</button>
+      <button class="quick-btn" onclick="sendQuick('Цены')">💰 Цены</button>
+      <button class="quick-btn" onclick="sendQuick('Адрес')">📍 Адрес</button>
+      <button class="quick-btn" onclick="sendQuick('Позвонить')">📞 Позвонить</button>
+    </div>
+    <div class="chat-input">
+      <input id="chatIn" placeholder="Написать сообщение…" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin">
+  <h2 class="sec-title"><span></span>Настройки</h2>
+  <div id="adminLockWrap">
+    <div class="admin-lock">
+      <div style="font-size:2.5rem">🔐</div>
+      <h3>Панель управления</h3>
+      <p style="color:var(--muted);font-size:.82rem">Введите пароль для доступа</p>
+      <input type="password" id="adminPass" placeholder="••••••" onkeydown="if(event.key==='Enter')unlockAdmin()">
+      <button class="btn" onclick="unlockAdmin()">Войти</button>
+      <p style="color:var(--muted);font-size:.72rem">Пароль по умолчанию: <b>admin123</b></p>
+    </div>
+  </div>
+  <div id="adminPanel" style="display:none;display:flex;flex-direction:column;gap:24px">
+
+    <!-- Site settings -->
+    <div class="admin-form">
+      <b style="font-family:'Unbounded',sans-serif;font-size:.85rem">🌐 Основное</b>
+      <div><label>Название сайта</label><input id="cfg_siteName" value="Моя Визитка"></div>
+      <div><label>Заголовок (акцент)</label><input id="cfg_heroAccent" value="лучшие!"></div>
+      <div><label>Подзаголовок</label><input id="cfg_heroSub" value="Описание вашего бизнеса или услуги. Можно изменить в настройках."></div>
+      <div><label>Бейдж (верх)</label><input id="cfg_badge" value="🔥 Добро пожаловать!"></div>
+      <div><label>Телефон</label><input id="cfg_phone" placeholder="+7 (900) 000-00-00"></div>
+      <button class="btn" onclick="saveSiteSettings()">💾 Сохранить</button>
+    </div>
+
+    <!-- Links -->
+    <div class="admin-form">
+      <b style="font-family:'Unbounded',sans-serif;font-size:.85rem">🔗 Ссылки</b>
+      <div><label>ВКонтакте</label><input id="lnk_vk" placeholder="https://vk.com/..."></div>
+      <div><label>Одноклассники</label><input id="lnk_ok" placeholder="https://ok.ru/..."></div>
+      <div><label>2ГИС</label><input id="lnk_2gis" placeholder="https://2gis.ru/..."></div>
+      <div><label>Яндекс.Карты</label><input id="lnk_ymaps" placeholder="https://yandex.ru/maps/..."></div>
+      <div><label>WhatsApp</label><input id="lnk_wa" placeholder="https://wa.me/79001234567"></div>
+      <div><label>Telegram</label><input id="lnk_tg" placeholder="https://t.me/username"></div>
+      <div><label>MAX (ссылка)</label><input id="lnk_max" placeholder="https://vk.com/im?sel=..."></div>
+      <button class="btn" onclick="saveLinks()">💾 Сохранить ссылки</button>
+    </div>
+
+    <!-- Feed add -->
+    <div class="admin-form">
+      <b style="font-family:'Unbounded',sans-serif;font-size:.85rem">📸 Добавить контент</b>
+      <div><label>Тип</label>
+        <select id="feed_type"><option value="photo">Фото</option><option value="video">Видео (ссылка YouTube)</option></select>
+      </div>
+      <div><label>Заголовок</label><input id="feed_title" placeholder="Название поста"></div>
+      <div><label>Описание</label><textarea id="feed_desc" placeholder="Краткое описание…" rows="2"></textarea></div>
+      <div><label>Тег (НОВИНКА / ХИТ / АКЦИЯ)</label><input id="feed_tag" placeholder="НОВИНКА"></div>
+      <div id="feed_photo_wrap"><label>URL фото</label><input id="feed_photo" placeholder="https://...jpg"></div>
+      <div id="feed_video_wrap" style="display:none"><label>YouTube ID или ссылка</label><input id="feed_video" placeholder="dQw4w9WgXcQ"></div>
+      <button class="btn" onclick="addFeedItem()">➕ Добавить</button>
+    </div>
+
+    <!-- Price -->
+    <div class="admin-form">
+      <b style="font-family:'Unbounded',sans-serif;font-size:.85rem">💰 Прайс</b>
+      <div class="price-admin" id="priceAdmin"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn secondary" onclick="addPriceRow()">➕ Строка</button>
+        <button class="btn" onclick="savePriceList()">💾 Сохранить</button>
+      </div>
+    </div>
+
+    <!-- Bot settings -->
+    <div class="admin-form">
+      <b style="font-family:'Unbounded',sans-serif;font-size:.85rem">🤖 Бот</b>
+      <div><label>Имя бота</label><input id="cfg_botName" value="Помощник"></div>
+      <div><label>Ответ на "Доставка"</label><textarea id="bot_delivery" rows="2">Доставляем ежедневно! Подробнее уточните у менеджера.</textarea></div>
+      <div><label>Ответ на "Цены"</label><textarea id="bot_price" rows="2">Актуальные цены в разделе 💰 Прайс. Там всё есть!</textarea></div>
+      <div><label>Ответ на "Адрес"</label><textarea id="bot_address" rows="2">Наш адрес: ул. Пример, д. 1. Мы на картах 2ГИС и Яндекс!</textarea></div>
+      <div><label>Телефон для переключения</label><input id="bot_phone" placeholder="+7 (900) 000-00-00"></div>
+      <button class="btn" onclick="saveBotSettings()">💾 Сохранить</button>
+    </div>
+
+    <!-- Change password -->
+    <div class="admin-form">
+      <b style="font-family:'Unbounded',sans-serif;font-size:.85rem">🔑 Сменить пароль</b>
+      <div><label>Новый пароль</label><input type="password" id="newPass1" placeholder="Новый пароль"></div>
+      <div><label>Повторите</label><input type="password" id="newPass2" placeholder="Повторите пароль"></div>
+      <button class="btn" onclick="changePass()">Сменить</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast">Сохранено!</div>
+
+<script>
+// ── STATE ──
+let S = JSON.parse(localStorage.getItem('vizS') || '{}');
+if(!S.pass) S.pass = 'admin123';
+if(!S.feed) S.feed = [];
+if(!S.price) S.price = [{name:'Услуга 1',desc:'Краткое описание',val:'990 ₽'},{name:'Услуга 2',desc:'Краткое описание',val:'1 990 ₽'},{name:'Услуга 3',desc:'',val:'от 2 500 ₽'}];
+if(!S.links) S.links = {};
+if(!S.bot) S.bot = {delivery:'Доставляем ежедневно! Подробнее уточните у менеджера.',price:'Актуальные цены в разделе 💰 Прайс.',address:'Наш адрес: ул. Пример, д. 1.',phone:''};
+if(!S.site) S.site = {name:'Моя Визитка',accent:'лучшие!',sub:'Описание вашего бизнеса или услуги.',badge:'🔥 Добро пожаловать!',phone:''};
+if(!S.botName) S.botName = 'Помощник';
+save();
+
+function save(){localStorage.setItem('vizS',JSON.stringify(S));}
+function toast(msg,type='ok'){const t=document.getElementById('toast');t.textContent=msg;t.className='show '+(type||'ok');setTimeout(()=>t.className='',2200);}
+
+// ── APPLY STATE ON LOAD ──
+function applyState(){
+  document.getElementById('siteName').textContent = S.site.name||'Моя Визитка';
+  document.getElementById('heroBadge').textContent = S.site.badge||'🔥 Добро пожаловать!';
+  document.getElementById('heroAccent').textContent = S.site.accent||'лучшие!';
+  document.getElementById('heroSub').textContent = S.site.sub||'';
+  document.getElementById('botName').textContent = S.botName||'Помощник';
+  if(S.site.phone) document.getElementById('phoneCard').href='tel:'+S.site.phone.replace(/\D/g,'');
+  document.title = (S.site.name||'Визитка');
+  applyLinks();
+  renderFeed();
+  renderPrice();
+}
+
+function applyLinks(){
+  const ids = ['vk','ok','2gis','ymaps','wa','tg','max'];
+  const cards = document.querySelectorAll('#linksGrid .link-card');
+  const mapping = {vk:0,ok:1,'2gis':2,ymaps:3,wa:4,tg:5,max:6};
+  for(const k of ids){
+    if(S.links[k] && cards[mapping[k]]) cards[mapping[k]].href = S.links[k];
+  }
+}
+
+// ── FEED RENDER ──
+function renderFeed(){
+  const g = document.getElementById('feedGrid');
+  if(!S.feed.length){
+    g.innerHTML=`<div class="feed-card"><div class="feed-media" style="background:linear-gradient(135deg,#1e2230,#2a1830)"><span style="font-size:3rem">🎬</span><span class="feed-tag">НОВИНКА</span></div><div class="feed-body"><div class="feed-title">Добавьте первый контент</div><div class="feed-desc">Перейдите в ⚙️ Настройки</div><div class="feed-date">Сегодня</div></div></div>`;
+    return;
+  }
+  g.innerHTML = S.feed.map((item,i)=>{
+    const d = new Date(item.date||Date.now());
+    const dateStr = d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+    let media;
+    if(item.type==='video'){
+      const vid = extractYT(item.url||'');
+      if(vid){
+        media=`<div class="feed-media"><img src="https://img.youtube.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy"><div class="play-btn" onclick="openYT('${vid}')">▶</div>${item.tag?`<span class="feed-tag">${item.tag}</span>`:''}</div>`;
+      } else {
+        media=`<div class="feed-media"><video src="${item.url}" controls></video>${item.tag?`<span class="feed-tag">${item.tag}</span>`:''}</div>`;
+      }
+    } else {
+      media=`<div class="feed-media"><img src="${item.url||''}" alt="${item.title||''}" loading="lazy">${item.tag?`<span class="feed-tag">${item.tag}</span>`:''}</div>`;
+    }
+    return `<div class="feed-card">${media}<div class="feed-body"><div class="feed-title">${item.title||''}</div><div class="feed-desc">${item.desc||''}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><div class="feed-date">${dateStr}</div><button onclick="delFeed(${i})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:.8rem">🗑</button></div></div></div>`;
+  }).join('');
+}
+function extractYT(url){const m=url.match(/(?:youtu\.be\/|v=|vi=|embed\/)([A-Za-z0-9_-]{11})/);return m?m[1]:url.length===11?url:null;}
+function openYT(id){window.open('https://youtu.be/'+id,'_blank');}
+function delFeed(i){S.feed.splice(i,1);save();renderFeed();toast('Удалено','ok');}
+
+// ── PRICE RENDER ──
+function renderPrice(){
+  const pl = document.getElementById('priceList');
+  pl.innerHTML = S.price.map(p=>`<div class="price-item"><div><div class="price-name">${p.name}</div>${p.desc?`<div class="price-desc">${p.desc}</div>`:''}</div><div class="price-val">${p.val}</div></div>`).join('');
+}
+
+// ── NAV ──
+function setTab(el){
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── ADMIN ──
+let adminUnlocked = false;
+function showAdmin(){
+  if(adminUnlocked) loadAdminData();
+}
+function unlockAdmin(){
+  const pw = document.getElementById('adminPass').value;
+  if(pw === S.pass){
+    adminUnlocked = true;
+    document.getElementById('adminLockWrap').style.display='none';
+    document.getElementById('adminPanel').style.display='flex';
+    loadAdminData();
+    toast('Добро пожаловать! 👋');
+  } else {
+    toast('Неверный пароль','err');
+    document.getElementById('adminPass').value='';
+  }
+}
+function loadAdminData(){
+  document.getElementById('cfg_siteName').value = S.site.name||'';
+  document.getElementById('cfg_heroAccent').value = S.site.accent||'';
+  document.getElementById('cfg_heroSub').value = S.site.sub||'';
+  document.getElementById('cfg_badge').value = S.site.badge||'';
+  document.getElementById('cfg_phone').value = S.site.phone||'';
+  document.getElementById('lnk_vk').value = S.links.vk||'';
+  document.getElementById('lnk_ok').value = S.links.ok||'';
+  document.getElementById('lnk_2gis').value = S.links['2gis']||'';
+  document.getElementById('lnk_ymaps').value = S.links.ymaps||'';
+  document.getElementById('lnk_wa').value = S.links.wa||'';
+  document.getElementById('lnk_tg').value = S.links.tg||'';
+  document.getElementById('lnk_max').value = S.links.max||'';
+  document.getElementById('cfg_botName').value = S.botName||'';
+  document.getElementById('bot_delivery').value = S.bot.delivery||'';
+  document.getElementById('bot_price').value = S.bot.price||'';
+  document.getElementById('bot_address').value = S.bot.address||'';
+  document.getElementById('bot_phone').value = S.bot.phone||'';
+  renderPriceAdmin();
+}
+function saveSiteSettings(){
+  S.site.name = document.getElementById('cfg_siteName').value;
+  S.site.accent = document.getElementById('cfg_heroAccent').value;
+  S.site.sub = document.getElementById('cfg_heroSub').value;
+  S.site.badge = document.getElementById('cfg_badge').value;
+  S.site.phone = document.getElementById('cfg_phone').value;
+  save(); applyState(); toast('Настройки сохранены ✅');
+}
+function saveLinks(){
+  S.links.vk = document.getElementById('lnk_vk').value;
+  S.links.ok = document.getElementById('lnk_ok').value;
+  S.links['2gis'] = document.getElementById('lnk_2gis').value;
+  S.links.ymaps = document.getElementById('lnk_ymaps').value;
+  S.links.wa = document.getElementById('lnk_wa').value;
+  S.links.tg = document.getElementById('lnk_tg').value;
+  S.links.max = document.getElementById('lnk_max').value;
+  save(); applyLinks(); toast('Ссылки сохранены ✅');
+}
+
+// feed type toggle
+document.getElementById('feed_type').onchange = function(){
+  document.getElementById('feed_photo_wrap').style.display = this.value==='photo'?'block':'none';
+  document.getElementById('feed_video_wrap').style.display = this.value==='video'?'block':'none';
+};
+function addFeedItem(){
+  const type = document.getElementById('feed_type').value;
+  const title = document.getElementById('feed_title').value.trim();
+  const desc = document.getElementById('feed_desc').value.trim();
+  const tag = document.getElementById('feed_tag').value.trim().toUpperCase();
+  const url = type==='video' ? document.getElementById('feed_video').value.trim() : document.getElementById('feed_photo').value.trim();
+  if(!title){toast('Введите заголовок','err');return;}
+  if(!url){toast('Укажите ссылку','err');return;}
+  S.feed.unshift({type,title,desc,tag,url,date:Date.now()});
+  save(); renderFeed();
+  document.getElementById('feed_title').value='';
+  document.getElementById('feed_desc').value='';
+  document.getElementById('feed_tag').value='';
+  document.getElementById('feed_photo').value='';
+  document.getElementById('feed_video').value='';
+  toast('Контент добавлен! 🎉');
+}
+
+// price admin
+function renderPriceAdmin(){
+  const pa = document.getElementById('priceAdmin');
+  pa.innerHTML = S.price.map((p,i)=>`<div class="price-row">
+    <input placeholder="Название" value="${p.name||''}" onchange="S.price[${i}].name=this.value">
+    <input placeholder="Цена" value="${p.val||''}" style="max-width:100px" onchange="S.price[${i}].val=this.value">
+    <button class="del" onclick="S.price.splice(${i},1);renderPriceAdmin()">✕</button>
+  </div>`).join('');
+}
+function addPriceRow(){S.price.push({name:'',val:'',desc:''});renderPriceAdmin();}
+function savePriceList(){save();renderPrice();toast('Прайс обновлён ✅');}
+function saveBotSettings(){
+  S.botName = document.getElementById('cfg_botName').value||'Помощник';
+  S.bot.delivery = document.getElementById('bot_delivery').value;
+  S.bot.price = document.getElementById('bot_price').value;
+  S.bot.address = document.getElementById('bot_address').value;
+  S.bot.phone = document.getElementById('bot_phone').value;
+  save(); document.getElementById('botName').textContent=S.botName; toast('Бот обновлён ✅');
+}
+function changePass(){
+  const p1=document.getElementById('newPass1').value, p2=document.getElementById('newPass2').value;
+  if(!p1){toast('Введите пароль','err');return;}
+  if(p1!==p2){toast('Пароли не совпадают','err');return;}
+  S.pass=p1;save();
+  document.getElementById('newPass1').value='';
+  document.getElementById('newPass2').value='';
+  toast('Пароль изменён 🔑');
+}
+
+// ── BOT ──
+const botReplies = {
+  'доставка': ()=>S.bot.delivery||'Уточните у менеджера.',
+  'цены': ()=>S.bot.price||'Смотрите прайс.',
+  'прайс': ()=>S.bot.price||'Смотрите прайс.',
+  'адрес': ()=>S.bot.address||'Уточните адрес.',
+  'позвонить': ()=>{const ph=S.bot.phone||S.site.phone;return ph?`Звоните: <a href="tel:${ph.replace(/\D/g,'')}" style="color:var(--accent2)">${ph}</a>`:'Номер не указан.'},
+  'привет': ()=>'Привет! Чем могу помочь? 😊',
+  'hello': ()=>'Привет! 😊',
+  'hi': ()=>'Привет! 😊',
+};
+let botTyping = false;
+function addMsg(text, who){
+  const c = document.getElementById('chatMessages');
+  const d = document.createElement('div');
+  d.className = 'msg '+who;
+  d.innerHTML = text;
+  c.appendChild(d);
+  c.scrollTop=c.scrollHeight;
+}
+function showTyping(){
+  const c=document.getElementById('chatMessages');
+  const d=document.createElement('div');
+  d.className='typing';d.id='typing';
+  d.innerHTML='<span></span><span></span><span></span>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function hideTyping(){const t=document.getElementById('typing');if(t)t.remove();}
+function botRespond(q){
+  if(botTyping)return;
+  botTyping=true;
+  showTyping();
+  setTimeout(()=>{
+    hideTyping();
+    const lower=q.toLowerCase();
+    let reply=null;
+    for(const k of Object.keys(botReplies)){
+      if(lower.includes(k)){reply=botReplies[k]();break;}
+    }
+    if(!reply){
+      const ph=S.bot.phone||S.site.phone;
+      reply=`Я не совсем понял вопрос. Попробую соединить вас с менеджером.`;
+      if(ph) setTimeout(()=>{addMsg(`📞 Позвоните нам: <a href="tel:${ph.replace(/\D/g,'')}" style="color:var(--accent2);font-weight:700">${ph}</a>`,'transfer');},600);
+    }
+    addMsg(reply,'bot');
+    botTyping=false;
+  },800+Math.random()*600);
+}
+function sendMsg(){
+  const inp=document.getElementById('chatIn');
+  const t=inp.value.trim();
+  if(!t)return;
+  addMsg(t,'user');
+  inp.value='';
+  botRespond(t);
+}
+function sendQuick(t){addMsg(t,'user');botRespond(t);}
+
+// ── INIT ──
+applyState();
+setTimeout(()=>{
+  addMsg(`Привет! Я помощник ${S.botName}. Задайте вопрос или выберите тему ниже 👇`,'bot');
+},400);
+
+// ── SMOOTH HASH NAV ──
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
